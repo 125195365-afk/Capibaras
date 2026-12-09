@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CAPIBARAS MATEMÁTICOS: La aventura del Teorema de Pitágoras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-beige: #FAF5E8;
+      --card-bg: #FFFFFF;
+      --green-natural: #3D8B5E;
+      --green-dark: #255E3E;
+      --green-mint: #D4F0DF;
+      --green-mint-border: #86CFA6;
+      --brown-capi: #8C5A32;
+      --brown-light: #C69263;
+      --brown-dark: #4A2E16;
+      --water-blue: #3CA2C8;
+      --water-light: #D9F2FA;
+      --yellow-soft: #F7C948;
+      --yellow-warm: #FFF4CC;
+      --orange-fruit: #F27D24;
+      --coral-accent: #E85D4A;
+      --purple-accent: #7A5AF8;
+      --text-main: #2A241E;
+      --text-muted: #665B50;
+      --shadow-sm: 0 3px 0 rgba(74, 46, 22, 0.14);
+      --shadow-md: 0 6px 0 rgba(74, 46, 22, 0.16), 0 10px 20px rgba(74, 46, 22, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+      --nav-height: 74px;
+      --header-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-beige);
+      color: var(--text-main);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    /* BARRA SUPERIOR HUD */
+    .top-hud {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-height);
+      background: linear-gradient(135deg, #2F734D 0%, #3D8B5E 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      box-shadow: 0 4px 12px rgba(37, 94, 62, 0.25);
+      gap: 8px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 48px;
+      padding: 4px 6px;
+      border-radius: 12px;
+    }
+
+    .hud-brand:active {
+      transform: scale(0.97);
+    }
+
+    .hud-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .hud-subtitle {
+      font-size: 0.7rem;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-sound {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-sound:active {
+      transform: scale(0.93);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .app-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-height) + 24px);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.32s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TARJETAS Y BOTONES */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 2.5px solid #EADDC8;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #4BA872 0%, #368055 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #225437;
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #FFD65A 0%, #F2B524 100%);
+      color: #4A2E16;
+      box-shadow: 0 4px 0 #B8820E;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #52B9E0 0%, #328EB3 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #1F607A;
+    }
+
+    .btn-brown {
+      background: linear-gradient(180deg, #A36B3E 0%, #7C4D27 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 #4A2E16;
+    }
+
+    .btn-outline {
+      background: #FFFBF2;
+      color: var(--brown-dark);
+      border: 2.5px solid #D8C5A8;
+      box-shadow: 0 3px 0 #D8C5A8;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      border-radius: 13px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* DIÁLOGO DE CAPIBARA GUÍA */
+    .guide-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #FFFDF7 0%, #F4EFE2 100%);
+      border: 2.5px solid #DFD0B8;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-avatar {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .guide-avatar:active {
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    .guide-bubble {
+      flex: 1;
+      background: #FFFFFF;
+      border: 2px solid #E5D7C1;
+      border-radius: 16px;
+      padding: 10px 14px;
+      position: relative;
+    }
+
+    .guide-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    .guide-text {
+      font-size: 0.93rem;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    /* PANTALLA INICIO - HERO LAGUNA */
+    .hero-lagoon {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #8ED8F8 0%, #C8F0DF 45%, #58B884 78%, #3B94B8 100%);
+      border: 3px solid #2F734D;
+      box-shadow: var(--shadow-md);
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #FFF4CC;
+      color: #6B4214;
+      border: 2px solid #E8B838;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.65rem;
+      line-height: 1.15;
+      color: #1E442F;
+      margin: 0 0 6px;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: #21402E;
+      font-weight: 700;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+
+    .hero-capi-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 14px;
+    }
+
+    .hero-capi-svg {
+      width: 156px;
+      height: 156px;
+      cursor: pointer;
+      filter: drop-shadow(0 8px 10px rgba(30, 68, 47, 0.25));
+      animation: capiFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes capiFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-speech {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2.5px solid #3D8B5E;
+      border-radius: 16px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #234732;
+      max-width: 440px;
+      margin-top: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 600px) {
+      .hero-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-actions .btn-start-main {
+        grid-column: span 2;
+      }
+      .hero-title {
+        font-size: 2.1rem;
+      }
+    }
+
+    /* INTERRUPTOR EXPLORACIÓN LIBRE */
+    .free-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFF9E6;
+      border: 2px solid #ECC86B;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .switch-toggle {
+      position: relative;
+      width: 56px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .switch-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #C7B9A5;
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .switch-toggle input:checked + .switch-slider {
+      background-color: var(--green-natural);
+    }
+
+    .switch-toggle input:checked + .switch-slider:before {
+      transform: translateX(24px);
+    }
+
+    /* MAPA DE ZONAS */
+    .zones-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .zones-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .zone-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 3px solid #D9CBB5;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .zone-card.unlocked {
+      border-color: var(--green-natural);
+    }
+
+    .zone-card.locked {
+      background: #F3EFE6;
+      opacity: 0.85;
+    }
+
+    .zone-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .zone-1-tag { background: var(--water-light); color: #1E6B8A; }
+    .zone-2-tag { background: var(--green-mint); color: #1F5C39; }
+    .zone-3-tag { background: var(--yellow-warm); color: #7A4E0B; }
+
+    .zone-progress-bar {
+      height: 10px;
+      background: #EAE2D3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .zone-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4BA872, #F7C948);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* ÁREA SVG INTERACTIVA */
+    .svg-stage-wrapper {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #E8F7FC 0%, #E3F6EA 100%);
+      border: 3px solid #96C9B0;
+      border-radius: 20px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .interactive-svg {
+      width: 100%;
+      height: 360px;
+      display: block;
+      touch-action: none;
+    }
+
+    @media (min-width: 768px) {
+      .interactive-svg {
+        height: 430px;
+      }
+    }
+
+    .stage-floating-tools {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .tool-chip {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #B7D3C4;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #264B36;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .tool-chip:active {
+      transform: scale(0.94);
+    }
+
+    /* CONTROLES ZONA 1 */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .slider-box {
+      background: #F9F5EC;
+      border: 2px solid #E3D6C1;
+      border-radius: 15px;
+      padding: 12px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #DCD0BC;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green-natural);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    .formula-board {
+      background: #233D2E;
+      color: #FFFDF7;
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 3px solid #497A5E;
+      margin-top: 12px;
+    }
+
+    .formula-equation {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      text-align: center;
+      color: #FFD966;
+      margin-bottom: 8px;
+    }
+
+    .areas-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .area-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 0.85rem;
+    }
+
+    .area-pill strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-top: 2px;
+    }
+
+    /* ZONA 2: BOSQUE DE LOS TRIÁNGULOS */
+    .challenge-prompt-box {
+      background: linear-gradient(135deg, #2E6F4B 0%, #3E8E61 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F8F4EA;
+      border: 2px solid #E2D5BF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ZONA 3: MONTAÑA DE LOS DESAFÍOS */
+    .level-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .level-btn {
+      min-height: 54px;
+      border-radius: 15px;
+      border: 2.5px solid #D8C7AE;
+      background: #FFFDF8;
+      padding: 8px 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .level-btn.active {
+      background: var(--green-mint);
+      border-color: var(--green-natural);
+      color: var(--green-dark);
+      box-shadow: 0 3px 0 var(--green-natural);
+    }
+
+    .mountain-tracker {
+      background: linear-gradient(180deg, #DDF2FC 0%, #EEF7E8 100%);
+      border: 2px solid #B5D8C7;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .exercise-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .exercise-layout {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .answer-display {
+      width: 100%;
+      min-height: 54px;
+      background: #FFFDF7;
+      border: 3px solid var(--green-natural);
+      border-radius: 15px;
+      padding: 10px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .num-key {
+      min-height: 50px;
+      border-radius: 14px;
+      border: 2px solid #D5C5AC;
+      background: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      box-shadow: 0 3px 0 #D5C5AC;
+      cursor: pointer;
+    }
+
+    .num-key:active {
+      transform: translateY(2px);
+      background: #F4ECE0;
+    }
+
+    .num-key.key-action {
+      background: #FDECE8;
+      border-color: #E7A99C;
+      color: #A83828;
+      box-shadow: 0 3px 0 #E7A99C;
+      font-size: 1rem;
+    }
+
+    .explanation-box {
+      background: #F1FAF4;
+      border: 2.5px solid #7BC49A;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.93rem;
+      line-height: 1.45;
+    }
+
+    .explanation-box.error-box {
+      background: #FFF3F0;
+      border-color: #E88374;
+    }
+
+    /* COLECCIÓN Y PROGRESO */
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .rewards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .reward-card {
+      background: #FFFFFF;
+      border: 2.5px solid #E2D4BE;
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .reward-card.unlocked {
+      border-color: #E5B229;
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFF7DC 100%);
+      box-shadow: 0 4px 0 #E5B229;
+    }
+
+    .reward-card.locked {
+      opacity: 0.62;
+      filter: grayscale(0.75);
+    }
+
+    .stats-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-box {
+      background: #FFFDF8;
+      border: 2px solid #E4D6C0;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      display: block;
+    }
+
+    .metric-lbl {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* NAVEGACIÓN INFERIOR MOBILE FIRST */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: #FFFFFF;
+      border-top: 2.5px solid #E0D2BC;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 60;
+      box-shadow: 0 -4px 14px rgba(74, 46, 22, 0.08);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #7A6E61;
+      cursor: pointer;
+      padding: 4px 2px;
+      min-height: 48px;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--green-dark);
+      background: #EDF9F2;
+    }
+
+    .nav-item.active .nav-icon {
+      transform: scale(1.15);
+    }
+
+    /* TOAST DE CELEBRACIÓN Y DESBLOQUEO */
+    .toast-banner {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      z-index: 100;
+      background: linear-gradient(135deg, #2D7A4E 0%, #3E9B65 100%);
+      color: #fff;
+      border: 3px solid #FFD65A;
+      border-radius: 18px;
+      padding: 12px 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      width: min(92vw, 440px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* MODAL PERSONALIZADO (SIN ALERT/CONFIRM NATIVO) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 26, 18, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFDF8;
+      border: 3px solid #3D8B5E;
+      border-radius: 24px;
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    /* PARTÍCULAS CONFETI */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      z-index: 110;
+      pointer-events: none;
+      animation: confettiFall 1.3s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(220px) rotate(540deg) scale(0.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE ESTADO (HUD) -->
+  <header class="top-hud">
+    <div class="hud-brand" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="Ir al inicio">
+      <div id="hudCapiIcon" style="width:38px;height:38px;flex-shrink:0;"></div>
+      <div>
+        <div class="hud-title">CAPIBARAS MATEMÁTICOS</div>
+        <span class="hud-subtitle">Aventura del Teorema de Pitágoras</span>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-pill" title="Monedas de Mandarina">
+        <span>🍊</span>
+        <span id="hudCoins">0</span>
+      </div>
+      <div class="stat-pill" title="Puntos de Experiencia">
+        <span>⭐</span>
+        <span id="hudXP">0</span>
+      </div>
+      <div class="stat-pill" title="Medallas e Insignias">
+        <span>🏅</span>
+        <span id="hudMedals">0/10</span>
+      </div>
+      <button class="btn-sound" id="btnSoundToggle" onclick="toggleSound()" aria-label="Activar o silenciar sonido">🔊</button>
+    </div>
+  </header>
+
+  <!-- NOTIFICACIÓN FLOTANTE DE LOGROS -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">
+    <span id="toastIcon" style="font-size:1.6rem;">🎉</span>
+    <div id="toastMsg">¡Logro desbloqueado!</div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN / INFORMACIÓN -->
+  <div id="customModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div id="modalEmoji" style="font-size:2.6rem;margin-bottom:6px;">🦫</div>
+      <h3 id="modalTitle" style="margin:0 0 8px;color:#255E3E;">Título</h3>
+      <p id="modalBody" style="margin:0 0 16px;font-size:0.95rem;color:#4A3F35;">Mensaje</p>
+      <div id="modalButtons" style="display:flex;gap:10px;justify-content:center;"></div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="app-container">
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 0: INICIO - BIENVENIDO AL MUNDO DE PITÁGORAS     -->
+    <!-- ========================================================= -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-lagoon">
+        <!-- Decoración SVG de fondo de laguna -->
+        <svg viewBox="0 0 600 120" style="position:absolute;bottom:0;left:0;width:100%;height:95px;opacity:0.45;pointer-events:none;" preserveAspectRatio="none">
+          <path d="M0,60 Q150,20 300,60 T600,60 L600,120 L0,120 Z" fill="#2B84A8"/>
+          <path d="M0,82 Q120,52 260,82 T600,78 L600,120 L0,120 Z" fill="#1F6A8A"/>
+          <ellipse cx="95" cy="92" rx="32" ry="9" fill="#52B578"/>
+          <ellipse cx="510" cy="88" rx="38" ry="10" fill="#52B578"/>
+          <circle cx="522" cy="84" r="5" fill="#FF8FA3"/>
+        </svg>
+
+        <span class="hero-badge">🌿 Matemáticas Interactivas • Secundaria</span>
+        <h1 class="hero-title">Bienvenido al Mundo de Pitágoras</h1>
+        <p class="hero-desc">Explora lagunas, bosques y montañas junto a nuestros capibaras expertos para dominar los triángulos rectángulos.</p>
+
+        <div class="hero-capi-stage">
+          <div id="heroCapiContainer" class="hero-capi-svg" onclick="interactHeroCapi()" title="¡Tócame para escuchar un consejo!"></div>
+          <div class="hero-speech" id="heroSpeechText">
+            ¡Hola! Soy <strong>Capi-Pitágoras</strong>. Tócame cuando quieras un dato curioso o elige una zona para comenzar.
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-amber btn-start-main" onclick="startAdventure()">
+            🚀 Comenzar aventura
+          </button>
+          <button class="btn btn-primary" onclick="navigateTo('collection')">
+            🎒 Mi colección (<span id="homeCollectionCount">0</span>/10)
+          </button>
+          <button class="btn btn-blue" onclick="navigateTo('progress')">
+            📊 Mi progreso
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERRUPTOR DE EXPLORACIÓN LIBRE -->
+      <div class="free-mode-bar">
+        <div>
+          <strong style="font-size:0.95rem;color:#5E3B12;display:block;">🧭 Modo Exploración Libre</strong>
+          <span style="font-size:0.82rem;color:#785830;">Desbloquea todas las zonas sin restricciones para explorar libremente.</span>
+        </div>
+        <label class="switch-toggle" aria-label="Activar modo exploración libre">
+          <input type="checkbox" id="freeExploreToggle" onchange="toggleFreeExplore(this.checked)" />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <!-- MAPA DE LAS TRES ZONAS -->
+      <h2 style="margin:6px 0 12px;font-size:1.25rem;color:#255E3E;">🗺️ Mapa de Aventuras Pitagóricas</h2>
+      <div class="zones-grid">
+        <!-- Zona 1 -->
+        <div class="zone-card unlocked" id="zoneCard1">
+          <div>
+            <span class="zone-tag zone-1-tag">💧 Zona 1 • Descubrimiento</span>
+            <h3 style="margin:0 0 6px;font-size:1.15rem;">Laguna Geométrica</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+              Construye cuadrados sobre los lados de un triángulo rectángulo junto al <strong>Capibara Constructor</strong> y comprueba que $a^2 + b^2 = c^2$.
+            </p>
+          </div>
+          <div>
+            <div class="zone-progress-bar"><div class="zone-progress-fill" id="zone1Bar" style="width:0%"></div></div>
+            <button class="btn btn-blue btn-block btn-sm" onclick="enterZone(1)">Entrar a la Laguna</button>
+          </div>
+        </div>
+
+        <!-- Zona 2 -->
+        <div class="zone-card" id="zoneCard2">
+          <div>
+            <span class="zone-tag zone-2-tag">🌲 Zona 2 • Identificación</span>
+            <h3 style="margin:0 0 6px;font-size:1.15rem;">Bosque de los Triángulos</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+              Distingue catetos, hipotenusa y ángulos con el <strong>Capibara Explorador</strong> manipulando triángulos en distintas orientaciones.
+            </p>
+          </div>
+          <div>
+            <div class="zone-progress-bar"><div class="zone-progress-fill" id="zone2Bar" style="width:0%"></div></div>
+            <button class="btn btn-primary btn-block btn-sm" id="btnZone2" onclick="enterZone(2)">Entrar al Bosque</button>
+          </div>
+        </div>
+
+        <!-- Zona 3 -->
+        <div class="zone-card" id="zoneCard3">
+          <div>
+            <span class="zone-tag zone-3-tag">⛰️ Zona 3 • Resolución</span>
+            <h3 style="margin:0 0 6px;font-size:1.15rem;">Montaña de los Desafíos</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+              Escala la cima con el <strong>Capibara Aventurero</strong> resolviendo problemas aleatorios en 3 niveles de dificultad.
+            </p>
+          </div>
+          <div>
+            <div class="zone-progress-bar"><div class="zone-progress-fill" id="zone3Bar" style="width:0%"></div></div>
+            <button class="btn btn-amber btn-block btn-sm" id="btnZone3" onclick="enterZone(3)">Subir la Montaña</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ZONA 1: LAGUNA GEOMÉTRICA (DEMOSTRACIÓN INTERACTIVA)      -->
+    <!-- ========================================================= -->
+    <section id="screen-zone1" class="screen">
+      <div class="guide-banner">
+        <div class="guide-avatar" id="builderCapiAvatar" onclick="builderSpeakRandom()"></div>
+        <div class="guide-bubble">
+          <div class="guide-name">
+            <span>👷 Capibara Constructor</span>
+            <span style="font-size:0.75rem;color:#3CA2C8;">Laguna Geométrica</span>
+          </div>
+          <p class="guide-text" id="builderSpeech">
+            ¡Manos a la obra! Arrastra los puntos naranjas del triángulo o usa los deslizadores para ver cómo el área del cuadrado grande ($c^2$) equivale a la suma de los dos pequeños ($a^2 + b^2$).
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:1.18rem;color:#1F6A8A;">💧 Plataforma de Construcción Geométrica</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-amber btn-sm" id="btnAnimateProof" onclick="toggleProofAnimation()">
+              ✨ Demostrar áreas
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="randomLagoonTriple()">
+              🎲 Terna aleatoria
+            </button>
+          </div>
+        </div>
+
+        <!-- ESCENARIO SVG INTERACTIVO DE LA LAGUNA -->
+        <div class="svg-stage-wrapper" id="lagoonStageWrapper">
+          <div class="stage-floating-tools">
+            <button class="tool-chip" onclick="adjustLagoonZoom(0.12)" title="Acercar">➕</button>
+            <button class="tool-chip" onclick="adjustLagoonZoom(-0.12)" title="Alejar">➖</button>
+            <button class="tool-chip" onclick="rotateLagoonTriangle()" title="Girar triángulo">🔄 Girar</button>
+            <button class="tool-chip" onclick="resetLagoonState()" title="Reiniciar posiciones">↺ Reiniciar</button>
+          </div>
+          <svg id="lagoonSvg" class="interactive-svg" viewBox="0 0 600 420" aria-label="Simulador interactivo del Teorema de Pitágoras"></svg>
+        </div>
+
+        <p style="font-size:0.82rem;color:var(--text-muted);margin:8px 0 0;text-align:center;">
+          💡 <strong>Tip táctil:</strong> Arrastra los vértices naranjas para cambiar los catetos, arrastra el centro del triángulo para moverlo o arrastra los cuadrados exteriores para inspeccionarlos.
+        </p>
+
+        <!-- CONTROLES DESLIZANTES -->
+        <div class="controls-grid">
+          <div class="slider-box">
+            <div class="slider-header">
+              <span style="color:#2D7A4E;">🟩 Cateto $a$ (Base)</span>
+              <span id="valCatA" style="font-family:'Fredoka',sans-serif;font-size:1.1rem;color:#2D7A4E;">3.0 u</span>
+            </div>
+            <input type="range" id="sliderCatA" min="2" max="8" step="0.5" value="3" oninput="onSliderChange()" />
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-header">
+              <span style="color:#267899;">🟦 Cateto $b$ (Altura)</span>
+              <span id="valCatB" style="font-family:'Fredoka',sans-serif;font-size:1.1rem;color:#267899;">4.0 u</span>
+            </div>
+            <input type="range" id="sliderCatB" min="2" max="8" step="0.5" value="4" oninput="onSliderChange()" />
+          </div>
+        </div>
+
+        <!-- TABLERO DE FÓRMULAS Y ÁREAS EN TIEMPO REAL -->
+        <div class="formula-board">
+          <div class="formula-equation" id="lagoonFormulaLive">a² + b² = c²  →  9.00 + 16.00 = 25.00</div>
+          <div class="areas-pills">
+            <div class="area-pill" style="border-bottom:3px solid #6EE7A0;">
+              <span>Área Cateto $a^2$</span>
+              <strong id="areaALive">9.00 u²</strong>
+              <small id="sideALive">a = 3.0 u</small>
+            </div>
+            <div class="area-pill" style="border-bottom:3px solid #67D2F7;">
+              <span>Área Cateto $b^2$</span>
+              <strong id="areaBLive">16.00 u²</strong>
+              <small id="sideBLive">b = 4.0 u</small>
+            </div>
+            <div class="area-pill" style="border-bottom:3px solid #FFD65A;">
+              <span>Área Hipotenusa $c^2$</span>
+              <strong id="areaCLive">25.00 u²</strong>
+              <small id="sideCLive">c = 5.00 u</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPLICACIÓN PASO A PASO -->
+        <div class="explanation-box" id="lagoonStepGuide" style="margin-top:12px;">
+          <strong>📐 Explicación paso a paso:</strong>
+          <ol style="margin:6px 0 0;padding-left:20px;">
+            <li>Un triángulo rectángulo tiene un <strong>ángulo recto de 90°</strong> formado por los dos lados más cortos llamados <strong>catetos ($a$ y $b$)</strong>.</li>
+            <li>El lado más largo, opuesto al ángulo de 90°, se llama <strong>hipotenusa ($c$)</strong>.</li>
+            <li>Si construimos un cuadrado sobre cada lado, el área del cuadrado sobre la hipotenusa ($c^2$) es exactamente igual a la suma de las áreas de los cuadrados sobre los catetos ($a^2 + b^2$).</li>
+          </ol>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-block" onclick="completeZone1Exploration()">
+            ✅ ¡Comprendido! Reclamar recompensa y avanzar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ZONA 2: BOSQUE DE LOS TRIÁNGULOS (IDENTIFICACIÓN)         -->
+    <!-- ========================================================= -->
+    <section id="screen-zone2" class="screen">
+      <div class="guide-banner">
+        <div class="guide-avatar" id="explorerCapiAvatar" onclick="explorerSpeakHint()"></div>
+        <div class="guide-bubble">
+          <div class="guide-name">
+            <span>🔍 Capibara Explorador</span>
+            <span style="font-size:0.75rem;color:#3D8B5E;">Bosque de los Triángulos</span>
+          </div>
+          <p class="guide-text" id="explorerSpeech">
+            ¡Bienvenido al bosque! Toca cualquier lado o ángulo del triángulo para inspeccionarlo, o acepta mi reto de identificación.
+          </p>
+        </div>
+      </div>
+
+      <!-- CAJA DE RETO ACTIVO -->
+      <div class="challenge-prompt-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.8rem;font-weight:800;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:999px;">
+            🎯 Reto del Explorador (<span id="forestStreak">0</span>/5 completados)
+          </span>
+          <button class="btn btn-amber btn-sm" style="min-height:38px;padding:4px 12px;font-size:0.82rem;" onclick="nextForestChallenge()">
+            Nuevo reto ↻
+          </button>
+        </div>
+        <div id="forestQuestionText" style="font-family:'Fredoka',sans-serif;font-size:1.15rem;">
+          ¿Puedes encontrar y tocar la HIPOTENUSA?
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="svg-stage-wrapper">
+          <div class="stage-floating-tools">
+            <button class="tool-chip" onclick="rotateForestTriangle()">🔄 Rotar</button>
+            <button class="tool-chip" onclick="randomizeForestTriangle()">🌿 Cambiar forma</button>
+          </div>
+          <svg id="forestSvg" class="interactive-svg" viewBox="0 0 600 390" aria-label="Triángulo rectángulo interactivo del bosque"></svg>
+        </div>
+
+        <!-- ELEMENTO SELECCIONADO ACTUALMENTE -->
+        <div id="forestSelectionReadout" style="margin-top:12px;background:#F6F2E9;border:2px solid #DFD2BC;border-radius:14px;padding:10px 14px;text-align:center;font-weight:700;">
+          👆 Toca directamente un lado, vértice o ángulo en el triángulo de arriba (o usa los botones rápidos abajo).
+        </div>
+
+        <!-- BOTONES ACCESIBLES / LEYENDA INTERACTIVA -->
+        <div class="legend-pills" style="justify-content:center;">
+          <button class="legend-item" onclick="selectForestElement('cateto1')">
+            <span class="color-dot" style="background:#3D8B5E;"></span> Cateto 1 ($a$)
+          </button>
+          <button class="legend-item" onclick="selectForestElement('cateto2')">
+            <span class="color-dot" style="background:#3CA2C8;"></span> Cateto 2 ($b$)
+          </button>
+          <button class="legend-item" onclick="selectForestElement('hipotenusa')">
+            <span class="color-dot" style="background:#F27D24;"></span> Hipotenusa ($c$)
+          </button>
+          <button class="legend-item" onclick="selectForestElement('anguloRecto')">
+            <span class="color-dot" style="background:#E85D4A;"></span> Ángulo Recto (90°)
+          </button>
+          <button class="legend-item" onclick="selectForestElement('anguloRef')">
+            <span class="color-dot" style="background:#7A5AF8;"></span> Ángulo de Ref. ($\theta$)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ZONA 3: MONTAÑA DE LOS DESAFÍOS (EJERCICIOS ALEATORIOS)   -->
+    <!-- ========================================================= -->
+    <section id="screen-zone3" class="screen">
+      <div class="guide-banner">
+        <div class="guide-avatar" id="adventurerCapiAvatar" onclick="adventurerMotivate()"></div>
+        <div class="guide-bubble">
+          <div class="guide-name">
+            <span>🎒 Capibara Aventurero</span>
+            <span style="font-size:0.75rem;color:#B87814;">Montaña de los Desafíos</span>
+          </div>
+          <p class="guide-text" id="adventurerSpeech">
+            ¡Cada respuesta correcta nos acerca a la cumbre! Elige un nivel, analiza los datos y usa el teclado táctil para resolver el reto.
+          </p>
+        </div>
+      </div>
+
+      <!-- SELECTOR DE 3 NIVELES -->
+      <div class="level-selector">
+        <button class="level-btn active" id="lvlBtn1" onclick="setMountainLevel(1)">
+          <span>🌱 Nivel 1</span>
+          <small>Capibara Aprendiz</small>
+        </button>
+        <button class="level-btn" id="lvlBtn2" onclick="setMountainLevel(2)">
+          <span>🧭 Nivel 2</span>
+          <small>Capibara Explorador</small>
+        </button>
+        <button class="level-btn" id="lvlBtn3" onclick="setMountainLevel(3)">
+          <span>🏔️ Nivel 3</span>
+          <small>Capibara Maestro</small>
+        </button>
+      </div>
+
+      <!-- INDICADOR VISUAL DE ASCENSO A LA MONTAÑA -->
+      <div class="mountain-tracker">
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:800;margin-bottom:4px;">
+          <span>🥾 Ascenso a la Cumbre Pitagórica</span>
+          <span id="mountainAltitudeText">0 / 6 tramos escalados</span>
+        </div>
+        <div class="zone-progress-bar" style="margin:4px 0 0;height:12px;">
+          <div class="zone-progress-fill" id="mountainClimbBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- TARJETA DEL EJERCICIO -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span id="exerciseTag" class="zone-tag zone-3-tag" style="margin:0;">Nivel 1 • Cálculo de Hipotenusa</span>
+          <button class="btn btn-outline btn-sm" onclick="generateMountainExercise()">
+            🔄 Otro ejercicio
+          </button>
+        </div>
+
+        <p id="exerciseStatement" style="font-size:1.02rem;font-weight:700;line-height:1.42;margin:6px 0 12px;">
+          Cargando desafío...
+        </p>
+
+        <div class="exercise-layout">
+          <!-- ILUSTRACIÓN DINÁMICA DEL PROBLEMA -->
+          <div>
+            <div class="svg-stage-wrapper" style="background:#F4F9FD;border-color:#B5D5E8;">
+              <svg id="exerciseSvg" viewBox="0 0 420 270" style="width:100%;height:245px;display:block;"></svg>
+            </div>
+            <div id="knownDataBox" style="margin-top:10px;background:#FFF9E8;border:2px solid #EBD084;border-radius:14px;padding:10px 12px;font-size:0.88rem;">
+              <strong>📋 Datos conocidos:</strong> <span id="knownDataText"></span>
+            </div>
+          </div>
+
+          <!-- RESPUESTA Y TECLADO NUMÉRICO TÁCTIL -->
+          <div>
+            <label style="font-weight:800;font-size:0.9rem;color:var(--brown-dark);display:block;">
+              ✍️ Tu respuesta (<span id="exerciseUnitLabel">unidades</span>):
+            </label>
+            <div class="answer-display">
+              <span id="userAnswerDisplay" style="color:#255E3E;">_</span>
+              <span id="exerciseUnitSuffix" style="font-size:0.9rem;color:#7A6E61;">m</span>
+            </div>
+
+            <div class="numpad-grid" role="group" aria-label="Teclado numérico">
+              <button class="num-key" onclick="pressNumpad('7')">7</button>
+              <button class="num-key" onclick="pressNumpad('8')">8</button>
+              <button class="num-key" onclick="pressNumpad('9')">9</button>
+              <button class="num-key" onclick="pressNumpad('4')">4</button>
+              <button class="num-key" onclick="pressNumpad('5')">5</button>
+              <button class="num-key" onclick="pressNumpad('6')">6</button>
+              <button class="num-key" onclick="pressNumpad('1')">1</button>
+              <button class="num-key" onclick="pressNumpad('2')">2</button>
+              <button class="num-key" onclick="pressNumpad('3')">3</button>
+              <button class="num-key" onclick="pressNumpad('.')">.</button>
+              <button class="num-key" onclick="pressNumpad('0')">0</button>
+              <button class="num-key key-action" onclick="pressNumpad('DEL')">⌫</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:10px;">
+              <button class="btn btn-outline" onclick="pressNumpad('CLR')">Limpiar</button>
+              <button class="btn btn-primary" id="btnCheckAnswer" onclick="checkMountainAnswer()">✅ Comprobar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RETROALIMENTACIÓN Y PROCEDIMIENTO -->
+        <div id="exerciseFeedbackBox" style="display:none;" class="explanation-box"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 4: COLECCIÓN DE CAPIBARAS Y RECOMPENSAS          -->
+    <!-- ========================================================= -->
+    <section id="screen-collection" class="screen">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;color:#4A2E16;">🎒 Colección de Capibaras y Medallas</h2>
+            <p style="margin:2px 0 0;font-size:0.88rem;color:var(--text-muted);">
+              Completa actividades en cada zona para desbloquear personajes, herramientas e insignias.
+            </p>
+          </div>
+          <span class="stat-pill" style="background:#FFF4CC;color:#5E3B12;border-color:#E5B229;">
+            🏅 <span id="collectionBadgeTotal">0 / 10</span>
+          </span>
+        </div>
+
+        <div id="rewardsContainer" class="rewards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 5: MI PROGRESO (LOCALSTORAGE)                    -->
+    <!-- ========================================================= -->
+    <section id="screen-progress" class="screen">
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:1.3rem;color:#255E3E;">📊 Mi Progreso Matemático</h2>
+
+        <div class="stats-summary-grid">
+          <div class="metric-box">
+            <span class="metric-val" id="progTotalExercises">0</span>
+            <span class="metric-lbl">Ejercicios realizados</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val" style="color:#2E8555;" id="progCorrect">0</span>
+            <span class="metric-lbl">Respuestas correctas</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val" style="color:#C94A38;" id="progIncorrect">0</span>
+            <span class="metric-lbl">Respuestas incorrectas</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val" style="color:#2B7FA3;" id="progAccuracy">0%</span>
+            <span class="metric-lbl">Precisión global</span>
+          </div>
+        </div>
+
+        <h3 style="margin:14px 0 8px;font-size:1.05rem;">🗺️ Avance por Zona de Aprendizaje</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="slider-box">
+            <div class="slider-header">
+              <span>💧 Laguna Geométrica</span>
+              <span id="progZone1Pct">0%</span>
+            </div>
+            <div class="zone-progress-bar" style="margin:0;"><div class="zone-progress-fill" id="progZone1Bar" style="width:0%"></div></div>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-header">
+              <span>🌲 Bosque de los Triángulos</span>
+              <span id="progZone2Pct">0%</span>
+            </div>
+            <div class="zone-progress-bar" style="margin:0;"><div class="zone-progress-fill" id="progZone2Bar" style="width:0%"></div></div>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-header">
+              <span>⛰️ Montaña de los Desafíos</span>
+              <span id="progZone3Pct">0%</span>
+            </div>
+            <div class="zone-progress-bar" style="margin:0;"><div class="zone-progress-fill" id="progZone3Bar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;padding-top:14px;border-top:2px dashed #E0D3BE;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span style="font-size:0.83rem;color:var(--text-muted);">💾 Tu avance se guarda automáticamente en este dispositivo.</span>
+          <button class="btn btn-outline btn-sm" style="color:#A83828;border-color:#E7A99C;" onclick="confirmResetProgress()">
+            🗑️ Reiniciar progreso
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MENÚ DE NAVEGACIÓN INFERIOR (MOBILE FIRST) -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item active" id="nav-home" onclick="navigateTo('home')">
+      <span class="nav-icon">🏡</span>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-item" id="nav-zone1" onclick="enterZone(1)">
+      <span class="nav-icon">💧</span>
+      <span>Laguna</span>
+    </button>
+    <button class="nav-item" id="nav-zone2" onclick="enterZone(2)">
+      <span class="nav-icon">🌲</span>
+      <span>Bosque</span>
+    </button>
+    <button class="nav-item" id="nav-zone3" onclick="enterZone(3)">
+      <span class="nav-icon">⛰️</span>
+      <span>Montaña</span>
+    </button>
+    <button class="nav-item" id="nav-collection" onclick="navigateTo('collection')">
+      <span class="nav-icon">🏅</span>
+      <span>Premios</span>
+    </button>
+  </nav>
+
+  <script>
+    /* =========================================================================
+       1. ILUSTRACIONES SVG PERSONALIZADAS DE CAPIBARAS E ÍCONOS TEMÁTICOS
+       ========================================================================= */
+    function getCapiSVG(type = 'default') {
+      // Estilo limpio vectorizado con trazos definidos #2B1A0E inspirado en ilustración de personaje
+      const baseBody = `
+        <ellipse cx="60" cy="111" rx="34" ry="6" fill="rgba(74,46,22,0.2)"/>
+        <!-- Cola corta -->
+        <path d="M88,88 Q104,84 102,96 Q98,104 86,100 Z" fill="#6E4423" stroke="#2B1A0E" stroke-width="2.5"/>
+        <!-- Cuerpo -->
+        <path d="M36,64 Q30,92 38,107 L52,107 L53,96 L67,96 L68,107 L82,107 Q90,90 84,64 Z" fill="#A97142" stroke="#2B1A0E" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Cabeza característica de capibara -->
+        <path d="M32,42 Q32,20 58,20 Q82,20 84,42 Q85,58 66,61 L42,61 Q28,59 32,42 Z" fill="#B87E4C" stroke="#2B1A0E" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Hocico -->
+        <path d="M29,43 Q29,34 42,34 Q52,34 52,45 Q52,56 39,56 Q29,56 29,43 Z" fill="#966034" stroke="#2B1A0E" stroke-width="2.4"/>
+        <!-- Nariz y boca -->
+        <ellipse cx="33" cy="39" rx="4.2" ry="3" fill="#2B1A0E"/>
+        <path d="M33,42 L33,49 Q39,52 44,48" fill="none" stroke="#2B1A0E" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Bigotes -->
+        <line x1="45" y1="43" x2="55" y2="41" stroke="#2B1A0E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="45" y1="47" x2="55" y2="47" stroke="#2B1A0E" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Ojo y oreja -->
+        <circle cx="57" cy="34" r="4" fill="#2B1A0E"/>
+        <circle cx="58.2" cy="32.8" r="1.4" fill="#FFFFFF"/>
+        <path d="M72,24 Q81,18 82,28 Q81,33 74,31 Z" fill="#8C582E" stroke="#2B1A0E" stroke-width="2.4"/>
+      `;
+
+      if (type === 'builder') {
+        // Capibara Constructor con casco amarillo, overol café y llave inglesa
+        return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+          ${baseBody}
+          <!-- Camisa amarilla y overol -->
+          <path d="M38,63 L82,63 L84,82 L36,82 Z" fill="#F7C948" stroke="#2B1A0E" stroke-width="2.4"/>
+          <path d="M42,74 L78,74 L81,106 L67,106 L66,95 L54,95 L53,106 L39,106 Z" fill="#4D3321" stroke="#2B1A0E" stroke-width="2.5"/>
+          <line x1="46" y1="63" x2="46" y2="75" stroke="#4D3321" stroke-width="5"/>
+          <line x1="74" y1="63" x2="74" y2="75" stroke="#4D3321" stroke-width="5"/>
+          <!-- Casco amarillo -->
+          <path d="M34,24 Q36,7 60,7 Q82,7 84,24 Z" fill="#FFC82C" stroke="#2B1A0E" stroke-width="2.6"/>
+          <path d="M27,24 L89,24 Q89,28 58,28 Q27,28 27,24 Z" fill="#F2B01E" stroke="#2B1A0E" stroke-width="2.4"/>
+          <path d="M53,8 L53,23 M66,8 L66,23" stroke="#D9940E" stroke-width="2"/>
+          <!-- Llave inglesa -->
+          <g transform="translate(14, 48) rotate(-18)">
+            <rect x="7" y="14" width="7" height="36" rx="3" fill="#9AA5B1" stroke="#2B1A0E" stroke-width="2.2"/>
+            <path d="M3,15 A9,9 0 1,1 18,15 L14,15 L14,9 L7,9 L7,15 Z" fill="#BCC6D1" stroke="#2B1A0E" stroke-width="2.2"/>
+          </g>
+        </svg>`;
+      }
+
+      if (type === 'explorer') {
+        // Capibara Explorador con sombrero safari y lupa matemática
+        return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+          ${baseBody}
+          <!-- Pañuelo verde menta -->
+          <path d="M37,61 L82,61 L62,75 Z" fill="#3D8B5E" stroke="#2B1A0E" stroke-width="2.3"/>
+          <!-- Sombrero de explorador -->
+          <ellipse cx="58" cy="23" rx="33" ry="6" fill="#C99A5B" stroke="#2B1A0E" stroke-width="2.4"/>
+          <path d="M39,22 Q42,9 58,9 Q74,9 77,22 Z" fill="#DFB273" stroke="#2B1A0E" stroke-width="2.5"/>
+          <rect x="40" y="18" width="36" height="4" fill="#3D8B5E"/>
+          <!-- Lupa matemática -->
+          <g transform="translate(12, 52)">
+            <line x1="15" y1="22" x2="6" y2="42" stroke="#6E4423" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="19" cy="15" r="12" fill="#D9F2FA" stroke="#2B1A0E" stroke-width="2.8"/>
+            <path d="M14,18 L24,18 L14,10 Z" fill="none" stroke="#E85D4A" stroke-width="2"/>
+          </g>
+        </svg>`;
+      }
+
+      if (type === 'adventurer') {
+        // Capibara Aventurero con banda en la frente, mochila y brújula
+        return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+          ${baseBody}
+          <!-- Mochila de montaña -->
+          <rect x="78" y="60" width="18" height="30" rx="7" fill="#E85D4A" stroke="#2B1A0E" stroke-width="2.5"/>
+          <!-- Banda roja de aventura -->
+          <path d="M33,27 Q58,23 83,27 L83,32 Q58,28 33,32 Z" fill="#E85D4A" stroke="#2B1A0E" stroke-width="2"/>
+          <!-- Brújula dorada -->
+          <circle cx="23" cy="74" r="12" fill="#FFD65A" stroke="#2B1A0E" stroke-width="2.5"/>
+          <circle cx="23" cy="74" r="8" fill="#FFFDF7"/>
+          <polygon points="23,67 26,74 23,81 20,74" fill="#E85D4A"/>
+        </svg>`;
+      }
+
+      // Default: Capi-Pitágoras con mandarina en la cabeza y pergamino
+      return `<svg viewBox="0 0 120 120" width="100%" height="100%">
+        ${baseBody}
+        <!-- Mandarina/Naranja sobre su cabeza -->
+        <circle cx="58" cy="14" r="8.5" fill="#F27D24" stroke="#2B1A0E" stroke-width="2.2"/>
+        <path d="M58,6 Q65,2 68,7 Q62,10 58,6 Z" fill="#3D8B5E" stroke="#2B1A0E" stroke-width="1.5"/>
+        <!-- Pergamino pitagórico -->
+        <rect x="14" y="66" width="24" height="18" rx="4" fill="#FFF4CC" stroke="#2B1A0E" stroke-width="2.2"/>
+        <text x="26" y="78" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="#4A2E16">a²+b²</text>
+      </svg>`;
+    }
+
+    /* =========================================================================
+       2. SISTEMA DE AUDIO WEB AUDIO API (OPCIONAL Y SIN ARCHIVOS EXTERNOS)
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.14, delay = 0, vol = 0.14) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playSFX(kind) {
+      if (!soundEnabled) return;
+      if (kind === 'tap') {
+        playTone(520, 'triangle', 0.08, 0, 0.1);
+      } else if (kind === 'success') {
+        playTone(523.25, 'triangle', 0.14, 0, 0.15);
+        playTone(659.25, 'triangle', 0.14, 0.09, 0.15);
+        playTone(783.99, 'triangle', 0.24, 0.18, 0.18);
+      } else if (kind === 'error') {
+        playTone(260, 'sawtooth', 0.16, 0, 0.11);
+        playTone(210, 'sawtooth', 0.22, 0.12, 0.11);
+      } else if (kind === 'reward') {
+        playTone(587.33, 'sine', 0.12, 0, 0.16);
+        playTone(739.99, 'sine', 0.12, 0.08, 0.16);
+        playTone(880, 'sine', 0.12, 0.16, 0.16);
+        playTone(1174.66, 'triangle', 0.32, 0.24, 0.18);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btnSoundToggle').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSFX('tap');
+    }
+
+    /* =========================================================================
+       3. ESTADO PERSISTENTE EN LOCALSTORAGE Y RECOMPENSAS
+       ========================================================================= */
+    const STORAGE_KEY = 'capibaras_pitagoras_save_v1';
+
+    const REWARDS_CATALOG = [
+      { id: 'capi_builder', zone: 'Laguna Geométrica', icon: '👷🦫', title: 'Capibara Constructor', desc: 'Explora la demostración visual en la Laguna.' },
+      { id: 'medal_architect', zone: 'Laguna Geométrica', icon: '🏛️🏅', title: 'Medalla de Arquitecto', desc: 'Comprueba la equivalencia de áreas a² + b² = c².' },
+      { id: 'kit_geometry', zone: 'Laguna Geométrica', icon: '📐🧰', title: 'Kit de Herramientas', desc: 'Manipula dimensiones y ternas en la Laguna.' },
+      { id: 'capi_explorer', zone: 'Bosque de los Triángulos', icon: '🔍🦫', title: 'Capibara Explorador', desc: 'Identifica elementos en el Bosque.' },
+      { id: 'medal_detective', zone: 'Bosque de los Triángulos', icon: '🕵️🏅', title: 'Medalla de Detective', desc: 'Completa 3 retos de identificación en el Bosque.' },
+      { id: 'math_loupe', zone: 'Bosque de los Triángulos', icon: '🔎✨', title: 'Lupa Matemática', desc: 'Completa la racha de 5 retos en el Bosque.' },
+      { id: 'capi_adventurer', zone: 'Montaña de los Desafíos', icon: '🎒🦫', title: 'Capibara Aventurero', desc: 'Resuelve tu primer ejercicio en la Montaña.' },
+      { id: 'medal_master', zone: 'Montaña de los Desafíos', icon: '🏔️🏅', title: 'Medalla de Maestro', desc: 'Resuelve un desafío de Nivel 3.' },
+      { id: 'explorer_pack', zone: 'Montaña de los Desafíos', icon: '🧭🎒', title: 'Mochila de Exploración', desc: 'Alcanza 6 ejercicios correctos en la Montaña.' },
+      { id: 'grand_trophy', zone: 'Aventura Completa', icon: '🏆👑', title: 'Trofeo Gran Pitagórico', desc: 'Desbloquea todas las recompensas anteriores.' }
+    ];
+
+    const defaultState = {
+      coins: 0,
+      xp: 0,
+      freeExplore: false,
+      zone1Completed: false,
+      zone1Interactions: 0,
+      zone2Streak: 0,
+      zone2Completed: false,
+      zone3Solved: 0,
+      zone3Level3Solved: 0,
+      totalExercises: 0,
+      correctAnswers: 0,
+      incorrectAnswers: 0,
+      unlockedRewards: []
+    };
+
+    let gameState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return { ...defaultState, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      return { ...defaultState };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (e) {}
+      updateAllUI();
+    }
+
+    function unlockReward(rewardId) {
+      if (gameState.unlockedRewards.includes(rewardId)) return;
+      gameState.unlockedRewards.push(rewardId);
+      const item = REWARDS_CATALOG.find(r => r.id === rewardId);
+      if (item) {
+        showToast(item.icon, `¡Desbloqueado: ${item.title}!`);
+        playSFX('reward');
+        spawnConfetti();
+      }
+      // Verificar si ya tiene los 9 primeros para otorgar el Trofeo Gran Pitagórico
+      if (gameState.unlockedRewards.length >= 9 && !gameState.unlockedRewards.includes('grand_trophy')) {
+        gameState.unlockedRewards.push('grand_trophy');
+        setTimeout(() => {
+          showToast('🏆', '¡GRAN TROFEO PITAGÓRICO DESBLOQUEADO!');
+          playSFX('reward');
+          spawnConfetti();
+        }, 1600);
+      }
+      saveState();
+    }
+
+    function addScore(coinsDelta, xpDelta) {
+      gameState.coins += coinsDelta;
+      gameState.xp += xpDelta;
+      saveState();
+    }
+
+    /* =========================================================================
+       4. NAVEGACIÓN, MODALES Y CELEBRACIONES
+       ========================================================================= */
+    let currentScreen = 'home';
+
+    function navigateTo(screenName) {
+      playSFX('tap');
+      currentScreen = screenName;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(`screen-${screenName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+      const navBtn = document.getElementById(`nav-${screenName}`);
+      if (navBtn) navBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (screenName === 'zone1') renderLagoonSVG();
+      if (screenName === 'zone2') renderForestSVG();
+      if (screenName === 'collection') renderCollectionGrid();
+      if (screenName === 'progress') renderProgressPanel();
+    }
+
+    function isZoneUnlocked(zoneNum) {
+      if (gameState.freeExplore) return true;
+      if (zoneNum === 1) return true;
+      if (zoneNum === 2) return gameState.zone1Completed;
+      if (zoneNum === 3) return gameState.zone2Completed;
+      return false;
+    }
+
+    function enterZone(zoneNum) {
+      if (!isZoneUnlocked(zoneNum)) {
+        playSFX('error');
+        const reqMsg = zoneNum === 2
+          ? 'Completa primero la exploración en la Laguna Geométrica (Zona 1) o activa el "Modo Exploración Libre" en el inicio.'
+          : 'Completa primero los 5 retos del Bosque de los Triángulos (Zona 2) o activa el "Modo Exploración Libre" en el inicio.';
+        openModal('🔒', 'Zona Bloqueada', reqMsg, [
+          { text: 'Entendido', cls: 'btn-primary', action: closeModal },
+          { text: 'Activar Modo Libre', cls: 'btn-amber', action: () => { toggleFreeExplore(true); closeModal(); enterZone(zoneNum); } }
+        ]);
+        return;
+      }
+      navigateTo(`zone${zoneNum}`);
+    }
+
+    function startAdventure() {
+      if (!gameState.zone1Completed) enterZone(1);
+      else if (!gameState.zone2Completed) enterZone(2);
+      else enterZone(3);
+    }
+
+    function toggleFreeExplore(enabled) {
+      gameState.freeExplore = enabled;
+      document.getElementById('freeExploreToggle').checked = enabled;
+      playSFX('tap');
+      saveState();
+      if (enabled) {
+        showToast('🧭', 'Modo Exploración Libre activado: todas las zonas abiertas.');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(icon, message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = message;
+      banner.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('show');
+      }, 3200);
+    }
+
+    function openModal(emoji, title, body, buttons) {
+      document.getElementById('modalEmoji').textContent = emoji;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      const btnContainer = document.getElementById('modalButtons');
+      btnContainer.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = `btn btn-sm ${b.cls || 'btn-primary'}`;
+        btn.textContent = b.text;
+        btn.onclick = b.action;
+        btnContainer.appendChild(btn);
+      });
+      document.getElementById('customModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('open');
+    }
+
+    function spawnConfetti() {
+      const colors = ['#F7C948', '#3D8B5E', '#3CA2C8', '#F27D24', '#E85D4A'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${15 + Math.random() * 70}vw`;
+        el.style.top = `${15 + Math.random() * 25}vh`;
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.animationDuration = `${0.9 + Math.random() * 0.7}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+    }
+
+    /* =========================================================================
+       5. INTERACCIONES CON PERSONAJES CAPIBARAS
+       ========================================================================= */
+    const heroFacts = [
+      '¿Sabías que los capibaras son excelentes nadadores? ¡Y también aman las ternas pitagóricas como 3-4-5!',
+      'El Teorema de Pitágoras SOLO se cumple en triángulos rectángulos (los que tienen un ángulo de 90°).',
+      'La hipotenusa siempre es el lado más largo y está justo frente al ángulo recto.',
+      'Si conoces dos lados de cualquier triángulo rectángulo, siempre puedes calcular el tercero.'
+    ];
+    let heroFactIdx = 0;
+
+    function interactHeroCapi() {
+      playSFX('tap');
+      document.getElementById('heroSpeechText').textContent = heroFacts[heroFactIdx];
+      heroFactIdx = (heroFactIdx + 1) % heroFacts.length;
+    }
+
+    function builderSpeakRandom() {
+      playSFX('tap');
+      const msgs = [
+        '¡Mira los colores! El cuadrado verde (a²) más el azul (b²) siempre llenan exactamente el cuadrado dorado (c²).',
+        'Pulsa "Demostrar áreas" para ver cómo traslado las piezas geométricas hacia la hipotenusa.',
+        'Puedes arrastrar cualquier cuadrado exterior con tu dedo para examinar su tamaño y área.'
+      ];
+      document.getElementById('builderSpeech').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+    }
+
+    /* =========================================================================
+       6. ZONA 1: LAGUNA GEOMÉTRICA (SIMULADOR POINTER EVENTS + DEMOSTRACIÓN)
+       ========================================================================= */
+    const lagoonState = {
+      a: 3,
+      b: 4,
+      scale: 24,
+      zoom: 1,
+      rotationDeg: 0,
+      centerX: 300,
+      centerY: 225,
+      // Desplazamientos manuales de los cuadrados al arrastrarlos
+      sqAOffset: { x: 0, y: 0 },
+      sqBOffset: { x: 0, y: 0 },
+      sqCOffset: { x: 0, y: 0 },
+      proofProgress: 0, // 0 = en su sitio, 1 = trasladado al cuadrado c²
+      animatingProof: false,
+      animFrame: null
+    };
+
+    let lagoonDragTarget = null;
+    let lagoonDragStart = { x: 0, y: 0 };
+    let lagoonInitialVal = null;
+
+    function onSliderChange() {
+      lagoonState.a = parseFloat(document.getElementById('sliderCatA').value);
+      lagoonState.b = parseFloat(document.getElementById('sliderCatB').value);
+      lagoonState.proofProgress = 0;
+      gameState.zone1Interactions++;
+      if (gameState.zone1Interactions >= 3) unlockReward('kit_geometry');
+      renderLagoonSVG();
+    }
+
+    function randomLagoonTriple() {
+      playSFX('tap');
+      const triples = [
+        [3, 4], [4, 3], [6, 8], [5, 12], [2.5, 6], [4.5, 6], [3.5, 4.5], [5, 5]
+      ];
+      const pick = triples[Math.floor(Math.random() * triples.length)];
+      // Ajustar al rango 2..8
+      lagoonState.a = Math.min(8, Math.max(2, pick[0]));
+      lagoonState.b = Math.min(8, Math.max(2, pick[1]));
+      document.getElementById('sliderCatA').value = lagoonState.a;
+      document.getElementById('sliderCatB').value = lagoonState.b;
+      lagoonState.proofProgress = 0;
+      unlockReward('kit_geometry');
+      renderLagoonSVG();
+    }
+
+    function adjustLagoonZoom(delta) {
+      playSFX('tap');
+      lagoonState.zoom = Math.min(1.45, Math.max(0.65, +(lagoonState.zoom + delta).toFixed(2)));
+      renderLagoonSVG();
+    }
+
+    function rotateLagoonTriangle() {
+      playSFX('tap');
+      lagoonState.rotationDeg = (lagoonState.rotationDeg + 30) % 360;
+      renderLagoonSVG();
+    }
+
+    function resetLagoonState() {
+      playSFX('tap');
+      lagoonState.zoom = 1;
+      lagoonState.rotationDeg = 0;
+      lagoonState.centerX = 300;
+      lagoonState.centerY = 225;
+      lagoonState.sqAOffset = { x: 0, y: 0 };
+      lagoonState.sqBOffset = { x: 0, y: 0 };
+      lagoonState.sqCOffset = { x: 0, y: 0 };
+      lagoonState.proofProgress = 0;
+      lagoonState.animatingProof = false;
+      cancelAnimationFrame(lagoonState.animFrame);
+      document.getElementById('btnAnimateProof').textContent = '✨ Demostrar áreas';
+      renderLagoonSVG();
+    }
+
+    function toggleProofAnimation() {
+      playSFX('success');
+      lagoonState.sqAOffset = { x: 0, y: 0 };
+      lagoonState.sqBOffset = { x: 0, y: 0 };
+      lagoonState.sqCOffset = { x: 0, y: 0 };
+
+      const target = lagoonState.proofProgress > 0.5 ? 0 : 1;
+      lagoonState.animatingProof = true;
+      document.getElementById('btnAnimateProof').textContent = target === 1 ? '↩️ Volver a lados' : '✨ Demostrar áreas';
+
+      if (target === 1) {
+        document.getElementById('builderSpeech').textContent =
+          '¡Observa la magia geométrica! Al proyectar las áreas a² y b² dentro del cuadrado c², lo cubren por completo sin sobrar nada.';
+        unlockReward('medal_architect');
+      }
+
+      const step = () => {
+        const diff = target - lagoonState.proofProgress;
+        if (Math.abs(diff) < 0.02) {
+          lagoonState.proofProgress = target;
+          lagoonState.animatingProof = false;
+          renderLagoonSVG();
+          return;
+        }
+        lagoonState.proofProgress += diff * 0.12;
+        renderLagoonSVG();
+        lagoonState.animFrame = requestAnimationFrame(step);
+      };
+      cancelAnimationFrame(lagoonState.animFrame);
+      lagoonState.animFrame = requestAnimationFrame(step);
+    }
+
+    function completeZone1Exploration() {
+      gameState.zone1Completed = true;
+      addScore(25, 60);
+      unlockReward('capi_builder');
+      unlockReward('medal_architect');
+      showToast('🎉', '¡Laguna Geométrica completada! +25 🍊 y +60 XP');
+      playSFX('reward');
+      spawnConfetti();
+      setTimeout(() => navigateTo('zone2'), 1400);
+    }
+
+    function renderLagoonSVG() {
+      const svg = document.getElementById('lagoonSvg');
+      if (!svg) return;
+
+      const a = lagoonState.a;
+      const b = lagoonState.b;
+      const c = Math.hypot(a, b);
+      const areaA = a * a;
+      const areaB = b * b;
+      const areaC = c * c;
+
+      // Actualizar textos en vivo
+      document.getElementById('valCatA').textContent = `${a.toFixed(1)} u`;
+      document.getElementById('valCatB').textContent = `${b.toFixed(1)} u`;
+      document.getElementById('areaALive').textContent = `${areaA.toFixed(2)} u²`;
+      document.getElementById('areaBLive').textContent = `${areaB.toFixed(2)} u²`;
+      document.getElementById('areaCLive').textContent = `${areaC.toFixed(2)} u²`;
+      document.getElementById('sideALive').textContent = `a = ${a.toFixed(1)} u`;
+      document.getElementById('sideBLive').textContent = `b = ${b.toFixed(1)} u`;
+      document.getElementById('sideCLive').textContent = `c = ${c.toFixed(2)} u`;
+      document.getElementById('lagoonFormulaLive').textContent =
+        `a² + b² = c²  →  ${areaA.toFixed(2)} + ${areaB.toFixed(2)} = ${areaC.toFixed(2)}`;
+
+      // Escala dinámica para que siempre quepa bien en pantalla
+      const maxDim = Math.max(a + b, c * 1.4);
+      const pxUnit = (155 / maxDim) * lagoonState.zoom;
+
+      // Coordenadas locales centradas alrededor del vértice recto C
+      // C = (-a*pxUnit/2, +b*pxUnit/2), A_vert = (+a*pxUnit/2, +b*pxUnit/2), B_vert = (-a*pxUnit/2, -b*pxUnit/2)
+      const w = a * pxUnit;
+      const h = b * pxUnit;
+      const Cx = -w * 0.35;
+      const Cy = h * 0.35;
+      const Ax = Cx + w;
+      const Ay = Cy;
+      const Bx = Cx;
+      const By = Cy - h;
+
+      // Vector normal exterior para la hipotenusa (de B a A)
+      const dx = Ax - Bx;
+      const dy = Ay - By;
+      const len = Math.hypot(dx, dy);
+      // Normal hacia afuera (arriba-derecha)
+      const nx = -dy / len;
+      const ny = dx / len;
+      // Verificamos dirección respecto a C
+      const midHypX = (Ax + Bx) / 2;
+      const midHypY = (Ay + By) / 2;
+      const sign = ((midHypX - Cx) * nx + (midHypY - Cy) * ny) > 0 ? 1 : -1;
+      const outX = nx * sign * len;
+      const outY = ny * sign * len;
+
+      // Vértices del cuadrado sobre hipotenusa c
+      const H1x = Bx, H1y = By;
+      const H2x = Ax, H2y = Ay;
+      const H3x = Ax + outX, H3y = Ay + outY;
+      const H4x = Bx + outX, H4y = By + outY;
+
+      // Interpolación para la animación de demostración hacia el centro de c²
+      const p = lagoonState.proofProgress;
+      const hypCenterX = (H1x + H3x) / 2;
+      const hypCenterY = (H1y + H3y) / 2;
+
+      const sqACenterX = Cx + w / 2;
+      const sqACenterY = Cy + w / 2;
+      const moveAX = lagoonState.sqAOffset.x + (hypCenterX - sqACenterX) * p;
+      const moveAY = lagoonState.sqAOffset.y + (hypCenterY - sqACenterY) * p;
+      const scaleAnimA = 1 - p * 0.22;
+
+      const sqBCenterX = Cx - h / 2;
+      const sqBCenterY = Cy - h / 2;
+      const moveBX = lagoonState.sqBOffset.x + (hypCenterX - sqBCenterX) * p;
+      const moveBY = lagoonState.sqBOffset.y + (hypCenterY - sqBCenterY) * p;
+      const scaleAnimB = 1 - p * 0.22;
+
+      // Cuadrícula decorativa de fondo de laguna
+      let gridLines = '';
+      for (let gx = 0; gx <= 600; gx += 30) {
+        gridLines += `<line x1="${gx}" y1="0" x2="${gx}" y2="420" stroke="rgba(60,162,200,0.14)" stroke-width="1"/>`;
+      }
+      for (let gy = 0; gy <= 420; gy += 30) {
+        gridLines += `<line x1="0" y1="${gy}" x2="600" y2="${gy}" stroke="rgba(60,162,200,0.14)" stroke-width="1"/>`;
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <pattern id="gridA" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="M 14 0 L 0 0 0 14" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+          </pattern>
+          <pattern id="gridB" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="M 14 0 L 0 0 0 14" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        ${gridLines}
+        <!-- Nenúfares decorativos -->
+        <ellipse cx="62" cy="375" rx="34" ry="11" fill="#76C893" opacity="0.55"/>
+        <ellipse cx="535" cy="365" rx="38" ry="12" fill="#76C893" opacity="0.55"/>
+
+        <g id="lagoonMainGroup" transform="translate(${lagoonState.centerX}, ${lagoonState.centerY}) rotate(${lagoonState.rotationDeg})">
+          <!-- CUADRADO SOBRE HIPOTENUSA (c²) -->
+          <g data-drag="sqC" style="cursor:grab" transform="translate(${lagoonState.sqCOffset.x}, ${lagoonState.sqCOffset.y})">
+            <polygon points="${H1x},${H1y} ${H2x},${H2y} ${H3x},${H3y} ${H4x},${H4y}"
+              fill="rgba(247, 201, 72, 0.42)" stroke="#D99B0E" stroke-width="2.8"/>
+            <text x="${hypCenterX}" y="${hypCenterY}" text-anchor="middle" dominant-baseline="middle"
+              font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#7A4E0B">
+              c² = ${areaC.toFixed(1)}
+            </text>
+          </g>
+
+          <!-- CUADRADO SOBRE CATETO A (a²) -->
+          <g data-drag="sqA" style="cursor:grab" transform="translate(${moveAX}, ${moveAY})">
+            <g transform="translate(${sqACenterX}, ${sqACenterY}) scale(${scaleAnimA}) translate(${-sqACenterX}, ${-sqACenterY})">
+              <rect x="${Cx}" y="${Cy}" width="${w}" height="${w}"
+                fill="rgba(61, 139, 94, 0.48)" stroke="#255E3E" stroke-width="2.6"/>
+              <rect x="${Cx}" y="${Cy}" width="${w}" height="${w}" fill="url(#gridA)"/>
+              <text x="${sqACenterX}" y="${sqACenterY}" text-anchor="middle" dominant-baseline="middle"
+                font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#17422A">
+                a² = ${areaA.toFixed(1)}
+              </text>
+            </g>
+          </g>
+
+          <!-- CUADRADO SOBRE CATETO B (b²) -->
+          <g data-drag="sqB" style="cursor:grab" transform="translate(${moveBX}, ${moveBY})">
+            <g transform="translate(${sqBCenterX}, ${sqBCenterY}) scale(${scaleAnimB}) translate(${-sqBCenterX}, ${-sqBCenterY})">
+              <rect x="${Cx - h}" y="${By}" width="${h}" height="${h}"
+                fill="rgba(60, 162, 200, 0.48)" stroke="#1E6B8A" stroke-width="2.6"/>
+              <rect x="${Cx - h}" y="${By}" width="${h}" height="${h}" fill="url(#gridB)"/>
+              <text x="${sqBCenterX}" y="${sqBCenterY}" text-anchor="middle" dominant-baseline="middle"
+                font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#13485E">
+                b² = ${areaB.toFixed(1)}
+              </text>
+            </g>
+          </g>
+
+          <!-- TRIÁNGULO RECTÁNGULO CENTRAL (ARRASTRABLE) -->
+          <g data-drag="triangle" style="cursor:move">
+            <polygon points="${Cx},${Cy} ${Ax},${Ay} ${Bx},${By}"
+              fill="#FFFDF7" stroke="#4A2E16" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- Marca de ángulo recto 90° -->
+            <polyline points="${Cx + 15},${Cy} ${Cx + 15},${Cy - 15} ${Cx},${Cy - 15}"
+              fill="none" stroke="#E85D4A" stroke-width="2.6"/>
+            <!-- Etiquetas de lados -->
+            <text x="${(Cx + Ax) / 2}" y="${Cy - 7}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#255E3E">a=${a.toFixed(1)}</text>
+            <text x="${Cx + 8}" y="${(Cy + By) / 2}" text-anchor="start" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#1E6B8A">b=${b.toFixed(1)}</text>
+            <text x="${midHypX - 6}" y="${midHypY + 12}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#B85C0B">c=${c.toFixed(1)}</text>
+          </g>
+
+          <!-- MANIJAS TÁCTILES PARA MODIFICAR VÉRTICES LIBRES -->
+          <g data-drag="vertexA" style="cursor:ew-resize">
+            <circle cx="${Ax}" cy="${Ay}" r="18" fill="rgba(242,125,36,0.22)"/>
+            <circle cx="${Ax}" cy="${Ay}" r="9" fill="#F27D24" stroke="#FFFFFF" stroke-width="2.5"/>
+          </g>
+          <g data-drag="vertexB" style="cursor:ns-resize">
+            <circle cx="${Bx}" cy="${By}" r="18" fill="rgba(242,125,36,0.22)"/>
+            <circle cx="${Bx}" cy="${By}" r="9" fill="#F27D24" stroke="#FFFFFF" stroke-width="2.5"/>
+          </g>
+        </g>
+      `;
+    }
+
+    function setupLagoonPointerEvents() {
+      const svg = document.getElementById('lagoonSvg');
+      svg.addEventListener('pointerdown', (e) => {
+        const target = e.target.closest('[data-drag]');
+        if (!target) return;
+        e.preventDefault();
+        svg.setPointerCapture(e.pointerId);
+        lagoonDragTarget = target.getAttribute('data-drag');
+        lagoonDragStart = { x: e.clientX, y: e.clientY };
+        lagoonInitialVal = {
+          a: lagoonState.a,
+          b: lagoonState.b,
+          cx: lagoonState.centerX,
+          cy: lagoonState.centerY,
+          sqA: { ...lagoonState.sqAOffset },
+          sqB: { ...lagoonState.sqBOffset },
+          sqC: { ...lagoonState.sqCOffset }
+        };
+        playSFX('tap');
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!lagoonDragTarget) return;
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        const scaleX = 600 / rect.width;
+        const scaleY = 420 / rect.height;
+        const dx = (e.clientX - lagoonDragStart.x) * scaleX;
+        const dy = (e.clientY - lagoonDragStart.y) * scaleY;
+
+        // Rotar delta inversamente si el triángulo está girado
+        const rad = (-lagoonState.rotationDeg * Math.PI) / 180;
+        const rdx = dx * Math.cos(rad) - dy * Math.sin(rad);
+        const rdy = dx * Math.sin(rad) + dy * Math.cos(rad);
+
+        if (lagoonDragTarget === 'vertexA') {
+          const newA = Math.min(8, Math.max(2, +(lagoonInitialVal.a + rdx / 22).toFixed(1)));
+          lagoonState.a = newA;
+          document.getElementById('sliderCatA').value = newA;
+          lagoonState.proofProgress = 0;
+        } else if (lagoonDragTarget === 'vertexB') {
+          const newB = Math.min(8, Math.max(2, +(lagoonInitialVal.b - rdy / 22).toFixed(1)));
+          lagoonState.b = newB;
+          document.getElementById('sliderCatB').value = newB;
+          lagoonState.proofProgress = 0;
+        } else if (lagoonDragTarget === 'triangle') {
+          lagoonState.centerX = Math.min(460, Math.max(140, lagoonInitialVal.cx + dx));
+          lagoonState.centerY = Math.min(320, Math.max(110, lagoonInitialVal.cy + dy));
+        } else if (lagoonDragTarget === 'sqA') {
+          lagoonState.sqAOffset = { x: lagoonInitialVal.sqA.x + rdx, y: lagoonInitialVal.sqA.y + rdy };
+        } else if (lagoonDragTarget === 'sqB') {
+          lagoonState.sqBOffset = { x: lagoonInitialVal.sqB.x + rdx, y: lagoonInitialVal.sqB.y + rdy };
+        } else if (lagoonDragTarget === 'sqC') {
+          lagoonState.sqCOffset = { x: lagoonInitialVal.sqC.x + rdx, y: lagoonInitialVal.sqC.y + rdy };
+        }
+        renderLagoonSVG();
+      });
+
+      const endDrag = () => {
+        if (lagoonDragTarget) {
+          gameState.zone1Interactions++;
+          if (gameState.zone1Interactions >= 3) unlockReward('kit_geometry');
+        }
+        lagoonDragTarget = null;
+      };
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+    }
+
+    /* =========================================================================
+       7. ZONA 2: BOSQUE DE LOS TRIÁNGULOS (IDENTIFICACIÓN INTERACTIVA)
+       ========================================================================= */
+    const forestState = {
+      cat1: 150,
+      cat2: 115,
+      rotation: 0,
+      selectedElement: null,
+      currentChallenge: null
+    };
+
+    const FOREST_CHALLENGES = [
+      { target: 'hipotenusa', prompt: '¿Puedes encontrar y tocar la HIPOTENUSA (el lado más largo)?' },
+      { target: 'cateto1', prompt: '¿Cuál de estos lados corresponde al CATETO 1 (verde)?' },
+      { target: 'cateto2', prompt: '¿Cuál de estos lados corresponde al CATETO 2 (azul)?' },
+      { target: 'anguloRecto', prompt: '¿Dónde se encuentra el ÁNGULO RECTO de 90°?' },
+      { target: 'anguloRef', prompt: '¿Puedes tocar el ÁNGULO DE REFERENCIA (θ)?' },
+      { target: 'hipotenusa', prompt: '¿Qué lado es OPUESTO al ángulo recto de 90°?' }
+    ];
+
+    const ELEMENT_DESCRIPTIONS = {
+      cateto1: '🟩 CATETO 1 (lado a): Uno de los dos lados que forman el ángulo recto de 90°.',
+      cateto2: '🟦 CATETO 2 (lado b): El segundo lado que forma el ángulo recto junto con el Cateto 1.',
+      hipotenusa: '🟧 HIPOTENUSA (lado c): Es siempre el lado más largo y está opuesto al ángulo de 90°.',
+      anguloRecto: '🟥 ÁNGULO RECTO (90°): Vértice donde se cruzan perpendicularmente los dos catetos.',
+      anguloRef: '🟪 ÁNGULO DE REFERENCIA (θ): Uno de los dos ángulos agudos del triángulo rectángulo.'
+    };
+
+    function nextForestChallenge() {
+      playSFX('tap');
+      const pool = FOREST_CHALLENGES.filter(c => !forestState.currentChallenge || c.prompt !== forestState.currentChallenge.prompt);
+      forestState.currentChallenge = pool[Math.floor(Math.random() * pool.length)];
+      forestState.selectedElement = null;
+      document.getElementById('forestQuestionText').textContent = forestState.currentChallenge.prompt;
+      randomizeForestTriangle(false);
+    }
+
+    function rotateForestTriangle() {
+      playSFX('tap');
+      forestState.rotation = (forestState.rotation + 45) % 360;
+      renderForestSVG();
+    }
+
+    function randomizeForestTriangle(playSound = true) {
+      if (playSound) playSFX('tap');
+      forestState.cat1 = 110 + Math.floor(Math.random() * 85);
+      forestState.cat2 = 95 + Math.floor(Math.random() * 75);
+      forestState.rotation = [0, 35, 90, 140, 210, 270, 315][Math.floor(Math.random() * 7)];
+      renderForestSVG();
+    }
+
+    function explorerSpeakHint() {
+      playSFX('tap');
+      const hints = [
+        'Pista del Explorador: Busca primero el cuadrito rojo del ángulo de 90°. Los dos lados que lo tocan son los CATETOS.',
+        'Recuerda: aunque gires el triángulo de cabeza, ¡la hipotenusa sigue siendo el lado frente al ángulo recto!',
+        'Arrastra los puntos blancos de las esquinas para deformar el triángulo y ver que sus propiedades se mantienen.'
+      ];
+      document.getElementById('explorerSpeech').textContent = hints[Math.floor(Math.random() * hints.length)];
+    }
+
+    function selectForestElement(elKey) {
+      forestState.selectedElement = elKey;
+      renderForestSVG();
+
+      const readout = document.getElementById('forestSelectionReadout');
+      readout.innerHTML = ELEMENT_DESCRIPTIONS[elKey] || '';
+
+      if (forestState.currentChallenge) {
+        if (elKey === forestState.currentChallenge.target) {
+          playSFX('success');
+          gameState.zone2Streak++;
+          document.getElementById('forestStreak').textContent = Math.min(5, gameState.zone2Streak);
+          addScore(10, 25);
+          unlockReward('capi_explorer');
+
+          document.getElementById('explorerSpeech').textContent =
+            `¡Excelente ojo de explorador! Identificaste correctamente: ${elKey.toUpperCase()}. (+10 🍊, +25 XP)`;
+
+          if (gameState.zone2Streak >= 3) unlockReward('medal_detective');
+          if (gameState.zone2Streak >= 5) {
+            gameState.zone2Completed = true;
+            unlockReward('math_loupe');
+            showToast('🌲', '¡Bosque completado! Desbloqueaste la Montaña de los Desafíos.');
+            spawnConfetti();
+          }
+          saveState();
+          setTimeout(() => nextForestChallenge(), 1450);
+        } else {
+          playSFX('error');
+          document.getElementById('explorerSpeech').textContent =
+            `¡Casi! Tocaste ${elKey}. Observa bien dónde está el cuadrito de 90° e inténtalo de nuevo.`;
+        }
+      }
+    }
+
+    let forestDragVertex = null;
+    let forestDragStart = { x: 0, y: 0 };
+    let forestStartCats = { c1: 150, c2: 115 };
+
+    function renderForestSVG() {
+      const svg = document.getElementById('forestSvg');
+      if (!svg) return;
+
+      const c1 = forestState.cat1;
+      const c2 = forestState.cat2;
+      // Vértice recto en (-c1/2, +c2/2)
+      const Cx = -c1 / 2;
+      const Cy = c2 / 2;
+      const Ax = Cx + c1;
+      const Ay = Cy;
+      const Bx = Cx;
+      const By = Cy - c2;
+
+      const sel = forestState.selectedElement;
+
+      svg.innerHTML = `
+        <!-- Decoración de bosque: árboles y piedras -->
+        <g opacity="0.55">
+          <polygon points="48,340 72,275 96,340" fill="#2F734D"/>
+          <polygon points="52,315 72,260 92,315" fill="#3D8B5E"/>
+          <rect x="68" y="340" width="8" height="18" fill="#6E4423"/>
+          <polygon points="510,335 538,265 566,335" fill="#2F734D"/>
+          <rect x="534" y="335" width="8" height="18" fill="#6E4423"/>
+          <ellipse cx="145" cy="355" rx="18" ry="9" fill="#9AA5B1"/>
+          <ellipse cx="465" cy="352" rx="22" ry="10" fill="#8C96A3"/>
+        </g>
+
+        <g transform="translate(300, 195) rotate(${forestState.rotation})">
+          <!-- Relleno suave del triángulo -->
+          <polygon points="${Cx},${Cy} ${Ax},${Ay} ${Bx},${By}" fill="rgba(255, 253, 247, 0.92)"/>
+
+          <!-- ÁNGULO RECTO (90°) -->
+          <g onclick="selectForestElement('anguloRecto')" style="cursor:pointer">
+            <rect x="${Cx}" y="${Cy - 24}" width="24" height="24"
+              fill="${sel === 'anguloRecto' ? 'rgba(232,93,74,0.45)' : 'rgba(232,93,74,0.2)'}"
+              stroke="#E85D4A" stroke-width="${sel === 'anguloRecto' ? 4 : 2.5}"/>
+            <circle cx="${Cx + 12}" cy="${Cy - 12}" r="18" fill="transparent"/>
+          </g>
+
+          <!-- ÁNGULO DE REFERENCIA (θ en vértice A) -->
+          <g onclick="selectForestElement('anguloRef')" style="cursor:pointer">
+            <circle cx="${Ax}" cy="${Ay}" r="26"
+              fill="${sel === 'anguloRef' ? 'rgba(122,90,248,0.4)' : 'rgba(122,90,248,0.18)'}"
+              stroke="#7A5AF8" stroke-width="${sel === 'anguloRef' ? 3.5 : 2}" stroke-dasharray="4 3"/>
+            <text x="${Ax - 32}" y="${Ay - 8}" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#5A3EC8">θ</text>
+          </g>
+
+          <!-- CATETO 1 (C -> A) -->
+          <g onclick="selectForestElement('cateto1')" style="cursor:pointer">
+            <line x1="${Cx}" y1="${Cy}" x2="${Ax}" y2="${Ay}"
+              stroke="#3D8B5E" stroke-width="${sel === 'cateto1' ? 11 : 7}" stroke-linecap="round"/>
+            <line x1="${Cx}" y1="${Cy}" x2="${Ax}" y2="${Ay}" stroke="transparent" stroke-width="26"/>
+            <text x="${(Cx + Ax) / 2}" y="${Cy + 22}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#255E3E">
+              Cateto 1
+            </text>
+          </g>
+
+          <!-- CATETO 2 (C -> B) -->
+          <g onclick="selectForestElement('cateto2')" style="cursor:pointer">
+            <line x1="${Cx}" y1="${Cy}" x2="${Bx}" y2="${By}"
+              stroke="#3CA2C8" stroke-width="${sel === 'cateto2' ? 11 : 7}" stroke-linecap="round"/>
+            <line x1="${Cx}" y1="${Cy}" x2="${Bx}" y2="${By}" stroke="transparent" stroke-width="26"/>
+            <text x="${Cx - 14}" y="${(Cy + By) / 2}" text-anchor="end" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#1E6B8A">
+              Cateto 2
+            </text>
+          </g>
+
+          <!-- HIPOTENUSA (A -> B) -->
+          <g onclick="selectForestElement('hipotenusa')" style="cursor:pointer">
+            <line x1="${Ax}" y1="${Ay}" x2="${Bx}" y2="${By}"
+              stroke="#F27D24" stroke-width="${sel === 'hipotenusa' ? 11 : 7}" stroke-linecap="round"/>
+            <line x1="${Ax}" y1="${Ay}" x2="${Bx}" y2="${By}" stroke="transparent" stroke-width="26"/>
+            <text x="${(Ax + Bx) / 2 + 12}" y="${(Ay + By) / 2 - 10}" text-anchor="start" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#B8530A">
+              Hipotenusa
+            </text>
+          </g>
+
+          <!-- VÉRTICES ARRASTRABLES -->
+          <circle data-fdrag="vA" cx="${Ax}" cy="${Ay}" r="10" fill="#FFFFFF" stroke="#2B1A0E" stroke-width="3" style="cursor:grab"/>
+          <circle data-fdrag="vB" cx="${Bx}" cy="${By}" r="10" fill="#FFFFFF" stroke="#2B1A0E" stroke-width="3" style="cursor:grab"/>
+          <circle cx="${Cx}" cy="${Cy}" r="7" fill="#E85D4A" stroke="#FFFFFF" stroke-width="2"/>
+        </g>
+      `;
+    }
+
+    function setupForestPointerEvents() {
+      const svg = document.getElementById('forestSvg');
+      svg.addEventListener('pointerdown', (e) => {
+        const v = e.target.getAttribute('data-fdrag');
+        if (!v) return;
+        e.stopPropagation();
+        svg.setPointerCapture(e.pointerId);
+        forestDragVertex = v;
+        forestDragStart = { x: e.clientX, y: e.clientY };
+        forestStartCats = { c1: forestState.cat1, c2: forestState.cat2 };
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!forestDragVertex) return;
+        const rad = (-forestState.rotation * Math.PI) / 180;
+        const dx = e.clientX - forestDragStart.x;
+        const dy = e.clientY - forestDragStart.y;
+        const rdx = dx * Math.cos(rad) - dy * Math.sin(rad);
+        const rdy = dx * Math.sin(rad) + dy * Math.cos(rad);
+
+        if (forestDragVertex === 'vA') {
+          forestState.cat1 = Math.min(210, Math.max(85, forestStartCats.c1 + rdx));
+        } else if (forestDragVertex === 'vB') {
+          forestState.cat2 = Math.min(180, Math.max(75, forestStartCats.c2 - rdy));
+        }
+        renderForestSVG();
+      });
+
+      const endF = () => { forestDragVertex = null; };
+      svg.addEventListener('pointerup', endF);
+      svg.addEventListener('pointercancel', endF);
+    }
+
+    /* =========================================================================
+       8. ZONA 3: MONTAÑA DE LOS DESAFÍOS (GENERADOR ALEATORIO + TECLADO)
+       ========================================================================= */
+    const mountainState = {
+      level: 1,
+      currentExercise: null,
+      userInput: '',
+      answeredCurrent: false
+    };
+
+    function setMountainLevel(lvl) {
+      playSFX('tap');
+      mountainState.level = lvl;
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`lvlBtn${n}`).classList.toggle('active', n === lvl);
+      });
+      generateMountainExercise();
+    }
+
+    function adventurerMotivate() {
+      playSFX('tap');
+      const quotes = [
+        '¡Tú puedes! Identifica primero si te piden la hipotenusa (sumas cuadrados) o un cateto (restas cuadrados).',
+        'En el Nivel 3 puedes redondear tu respuesta a 1 o 2 decimales, ¡mi brújula acepta ambos!',
+        'Cada paso en la montaña fortalece tu mente matemática.'
+      ];
+      document.getElementById('adventurerSpeech').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+    }
+
+    function generateMountainExercise() {
+      mountainState.userInput = '';
+      mountainState.answeredCurrent = false;
+      updateNumpadDisplay();
+      const fb = document.getElementById('exerciseFeedbackBox');
+      fb.style.display = 'none';
+      document.getElementById('btnCheckAnswer').disabled = false;
+
+      const lvl = mountainState.level;
+      let ex = {};
+
+      if (lvl === 1) {
+        // Nivel 1: Ternas pitagóricas exactas - Cálculo de hipotenusa
+        const triples = [
+          [3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25]
+        ];
+        const [a, b, c] = triples[Math.floor(Math.random() * triples.length)];
+        const contexts = [
+          `Un capibara constructor tiende una rampa de madera sobre dos soportes que forman un ángulo recto. Si la base mide ${a} m y la altura mide ${b} m, ¿cuánto mide la longitud de la rampa (hipotenusa)?`,
+          `En el jardín de la laguna hay un sendero en forma de triángulo rectángulo cuyos catetos miden ${a} m y ${b} m. Calcula la medida de la hipotenusa.`
+        ];
+        ex = {
+          tag: 'Nivel 1 • Capibara Aprendiz (Hipotenusa)',
+          statement: contexts[Math.floor(Math.random() * contexts.length)],
+          aLabel: `${a} m`,
+          bLabel: `${b} m`,
+          cLabel: '? m',
+          known: `Cateto a = ${a} m, Cateto b = ${b} m`,
+          unit: 'm',
+          answer: c,
+          steps: [
+            `Identificamos los datos: los dos lados que forman el ángulo recto son los catetos a = ${a} m y b = ${b} m.`,
+            `Aplicamos la fórmula para hallar la hipotenusa: c = √(a² + b²)`,
+            `Sustituimos: c = √(${a}² + ${b}²) = √(${a * a} + ${b * b}) = √${c * c}`,
+            `Calculamos la raíz cuadrada: c = ${c} m.`
+          ]
+        };
+      } else if (lvl === 2) {
+        // Nivel 2: Cálculo de cateto faltante en situaciones contextualizadas
+        const triples = [
+          [3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]
+        ];
+        const [a, b, c] = triples[Math.floor(Math.random() * triples.length)];
+        const askA = Math.random() > 0.5;
+        const knownCat = askA ? b : a;
+        const missingCat = askA ? a : b;
+
+        const stories = [
+          `Una escalera de ${c} m de largo se apoya contra una roca vertical de la montaña. Si la base de la escalera está a ${knownCat} m de la pared, ¿a qué altura llega la escalera?`,
+          `Un puente colgante recto mide ${c} m (hipotenusa) y cruza un arroyo formando un triángulo rectángulo. Si uno de los catetos mide ${knownCat} m, ¿cuánto mide el otro cateto?`
+        ];
+
+        ex = {
+          tag: 'Nivel 2 • Capibara Explorador (Cálculo de Cateto)',
+          statement: stories[Math.floor(Math.random() * stories.length)],
+          aLabel: askA ? '? m' : `${a} m`,
+          bLabel: askA ? `${b} m` : '? m',
+          cLabel: `${c} m`,
+          known: `Hipotenusa c = ${c} m, Cateto conocido = ${knownCat} m`,
+          unit: 'm',
+          answer: missingCat,
+          steps: [
+            `Reconocemos que conocemos la hipotenusa (c = ${c} m) y un cateto (${knownCat} m).`,
+            `Despejamos el cateto faltante: cateto = √(c² − cateto²)`,
+            `Sustituimos: √(${c}² − ${knownCat}²) = √(${c * c} − ${knownCat * knownCat}) = √${missingCat * missingCat}`,
+            `Resultado exacto: ${missingCat} m.`
+          ]
+        };
+      } else {
+        // Nivel 3: Distancias / decimales / dos pasos
+        const mode = Math.random() > 0.45 ? 'decimal' : 'perimeter';
+        if (mode === 'decimal') {
+          const a = 4 + Math.floor(Math.random() * 7); // 4..10
+          const b = 5 + Math.floor(Math.random() * 8); // 5..12
+          const c = Math.hypot(a, b);
+          const cRounded = +c.toFixed(2);
+          ex = {
+            tag: 'Nivel 3 • Capibara Maestro (Distancia con Decimales)',
+            statement: `En el mapa de la montaña, el Capibara Aventurero camina ${a} km hacia el Este y luego ${b} km hacia el Norte. ¿Cuál es la distancia directa en línea recta desde su punto de partida hasta su destino? (Redondea a 1 o 2 decimales).`,
+            aLabel: `${a} km`,
+            bLabel: `${b} km`,
+            cLabel: '? km',
+            known: `Desplazamiento Este a = ${a} km, Norte b = ${b} km`,
+            unit: 'km',
+            answer: cRounded,
+            steps: [
+              `Los recorridos hacia el Este y hacia el Norte son perpendiculares (forman 90°), por lo que son los catetos.`,
+              `Calculamos la distancia directa (hipotenusa): d = √(${a}² + ${b}²) = √(${a * a} + ${b * b}) = √${a * a + b * b}`,
+              `Al extraer la raíz cuadrada obtenemos aproximadamente ${c.toFixed(2)} km.`
+            ]
+          };
+        } else {
+          // Dos pasos: hallar hipotenusa exacta y luego perímetro total del terreno triangular
+          const triples = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]];
+          const [a, b, c] = triples[Math.floor(Math.random() * triples.length)];
+          const perim = a + b + c;
+          ex = {
+            tag: 'Nivel 3 • Capibara Maestro (Problema de 2 Pasos)',
+            statement: `Los capibaras quieren cercar un refugio con forma de triángulo rectángulo cuyos catetos miden ${a} m y ${b} m. Primero calcula la hipotenusa y luego indica el PERÍMETRO TOTAL de cerca que necesitan.`,
+            aLabel: `${a} m`,
+            bLabel: `${b} m`,
+            cLabel: 'c = ?',
+            known: `Cateto a = ${a} m, Cateto b = ${b} m (Se pide el perímetro a + b + c)`,
+            unit: 'm',
+            answer: perim,
+            steps: [
+              `Paso 1: Calculamos la hipotenusa c = √(${a}² + ${b}²) = √(${a * a + b * b}) = ${c} m.`,
+              `Paso 2: Sumamos los tres lados para obtener el perímetro total: ${a} + ${b} + ${c} = ${perim} m.`
+            ]
+          };
+        }
+      }
+
+      mountainState.currentExercise = ex;
+      document.getElementById('exerciseTag').textContent = ex.tag;
+      document.getElementById('exerciseStatement').textContent = ex.statement;
+      document.getElementById('knownDataText').textContent = ex.known;
+      document.getElementById('exerciseUnitLabel').textContent = ex.unit;
+      document.getElementById('exerciseUnitSuffix').textContent = ex.unit;
+
+      renderExerciseSVG(ex);
+    }
+
+    function renderExerciseSVG(ex) {
+      const svg = document.getElementById('exerciseSvg');
+      svg.innerHTML = `
+        <!-- Montañas de fondo -->
+        <polygon points="20,245 120,75 230,245" fill="#CFE3D8"/>
+        <polygon points="180,245 305,55 410,245" fill="#B9D6C7"/>
+        <polygon points="305,55 278,98 305,90 332,98" fill="#FFFFFF"/>
+
+        <!-- Triángulo rectángulo del problema -->
+        <polygon points="115,215 305,215 115,85" fill="rgba(255,253,247,0.95)" stroke="#4A2E16" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- Ángulo recto -->
+        <polyline points="115,193 137,193 137,215" fill="none" stroke="#E85D4A" stroke-width="3"/>
+
+        <!-- Etiquetas de medidas -->
+        <rect x="172" y="221" width="76" height="24" rx="8" fill="#D4F0DF" stroke="#3D8B5E" stroke-width="1.8"/>
+        <text x="210" y="237" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#1F5C39">${ex.aLabel}</text>
+
+        <rect x="34" y="138" width="74" height="24" rx="8" fill="#D9F2FA" stroke="#3CA2C8" stroke-width="1.8"/>
+        <text x="71" y="154" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#1E6B8A">${ex.bLabel}</text>
+
+        <rect x="218" y="122" width="84" height="26" rx="8" fill="#FFF4CC" stroke="#E8B838" stroke-width="2"/>
+        <text x="260" y="139" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13.5" font-weight="700" fill="#7A4E0B">${ex.cLabel}</text>
+      `;
+    }
+
+    function pressNumpad(key) {
+      if (mountainState.answeredCurrent) return;
+      playSFX('tap');
+      if (key === 'CLR') {
+        mountainState.userInput = '';
+      } else if (key === 'DEL') {
+        mountainState.userInput = mountainState.userInput.slice(0, -1);
+      } else if (key === '.') {
+        if (!mountainState.userInput.includes('.')) {
+          mountainState.userInput = mountainState.userInput === '' ? '0.' : mountainState.userInput + '.';
+        }
+      } else {
+        if (mountainState.userInput.length < 8) {
+          mountainState.userInput += key;
+        }
+      }
+      updateNumpadDisplay();
+    }
+
+    function updateNumpadDisplay() {
+      const disp = document.getElementById('userAnswerDisplay');
+      disp.textContent = mountainState.userInput === '' ? '_' : mountainState.userInput;
+    }
+
+    function checkMountainAnswer() {
+      if (mountainState.answeredCurrent) return;
+      const val = parseFloat(mountainState.userInput);
+      if (isNaN(val)) {
+        playSFX('error');
+        showToast('✍️', 'Escribe un número usando el teclado táctil antes de comprobar.');
+        return;
+      }
+
+      const ex = mountainState.currentExercise;
+      // Tolerancia inteligente de 0.12 para respuestas con decimales
+      const isCorrect = Math.abs(val - ex.answer) <= 0.12;
+      mountainState.answeredCurrent = true;
+      gameState.totalExercises++;
+
+      const fb = document.getElementById('exerciseFeedbackBox');
+      fb.style.display = 'block';
+
+      if (isCorrect) {
+        playSFX('success');
+        gameState.correctAnswers++;
+        gameState.zone3Solved++;
+        if (mountainState.level === 3) gameState.zone3Level3Solved++;
+
+        const rewardCoins = mountainState.level * 10;
+        const rewardXP = mountainState.level * 25;
+        addScore(rewardCoins, rewardXP);
+
+        unlockReward('capi_adventurer');
+        if (mountainState.level === 3) unlockReward('medal_master');
+        if (gameState.zone3Solved >= 6) unlockReward('explorer_pack');
+
+        fb.className = 'explanation-box';
+        fb.innerHTML = `
+          <strong style="color:#1F6B40;font-size:1.05rem;">🎉 ¡Respuesta Correcta! (+${rewardCoins} 🍊, +${rewardXP} XP)</strong>
+          <ol style="margin:8px 0 0;padding-left:20px;">
+            ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+          </ol>
+        `;
+        document.getElementById('adventurerSpeech').textContent =
+          '¡Impresionante cálculo! Seguimos subiendo la montaña con paso firme.';
+        spawnConfetti();
+      } else {
+        playSFX('error');
+        gameState.incorrectAnswers++;
+        saveState();
+
+        fb.className = 'explanation-box error-box';
+        fb.innerHTML = `
+          <strong style="color:#A83828;font-size:1.05rem;">❌ Tu respuesta fue ${val} ${ex.unit}, pero el resultado correcto es ${ex.answer} ${ex.unit}.</strong>
+          <p style="margin:6px 0 4px;"><strong>Revisa el procedimiento paso a paso:</strong></p>
+          <ol style="margin:4px 0 0;padding-left:20px;">
+            ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+          </ol>
+        `;
+        document.getElementById('adventurerSpeech').textContent =
+          '¡No te desanimes! Revisa la explicación paso a paso y pulsa "Otro ejercicio" para intentarlo de nuevo.';
+      }
+    }
+
+    /* =========================================================================
+       9. RENDERIZADO DE COLECCIÓN, PROGRESO Y ACTUALIZACIÓN GLOBAL DE UI
+       ========================================================================= */
+    function renderCollectionGrid() {
+      const container = document.getElementById('rewardsContainer');
+      document.getElementById('collectionBadgeTotal').textContent = `${gameState.unlockedRewards.length} / ${REWARDS_CATALOG.length}`;
+      container.innerHTML = REWARDS_CATALOG.map(r => {
+        const unlocked = gameState.unlockedRewards.includes(r.id);
+        return `
+          <div class="reward-card ${unlocked ? 'unlocked' : 'locked'}">
+            <div style="font-size:2.4rem;margin-bottom:6px;">${unlocked ? r.icon : '🔒'}</div>
+            <span style="font-size:0.7rem;font-weight:800;color:#6E5A44;display:block;margin-bottom:2px;">${r.zone}</span>
+            <strong style="font-family:'Fredoka',sans-serif;font-size:0.95rem;display:block;margin-bottom:4px;">${r.title}</strong>
+            <p style="margin:0;font-size:0.78rem;color:var(--text-muted);line-height:1.3;">${r.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProgressPanel() {
+      const total = gameState.totalExercises;
+      const corr = gameState.correctAnswers;
+      const incorr = gameState.incorrectAnswers;
+      const acc = total > 0 ? Math.round((corr / total) * 100) : 0;
+
+      document.getElementById('progTotalExercises').textContent = total;
+      document.getElementById('progCorrect').textContent = corr;
+      document.getElementById('progIncorrect').textContent = incorr;
+      document.getElementById('progAccuracy').textContent = `${acc}%`;
+
+      const z1Pct = gameState.zone1Completed ? 100 : Math.min(80, gameState.zone1Interactions * 20);
+      const z2Pct = Math.min(100, Math.round((gameState.zone2Streak / 5) * 100));
+      const z3Pct = Math.min(100, Math.round((gameState.zone3Solved / 6) * 100));
+
+      document.getElementById('progZone1Pct').textContent = `${z1Pct}%`;
+      document.getElementById('progZone1Bar').style.width = `${z1Pct}%`;
+      document.getElementById('progZone2Pct').textContent = `${z2Pct}%`;
+      document.getElementById('progZone2Bar').style.width = `${z2Pct}%`;
+      document.getElementById('progZone3Pct').textContent = `${z3Pct}%`;
+      document.getElementById('progZone3Bar').style.width = `${z3Pct}%`;
+    }
+
+    function confirmResetProgress() {
+      openModal(
+        '⚠️',
+        '¿Reiniciar todo tu progreso?',
+        'Se borrarán tus monedas, puntos XP, medallas desbloqueadas y estadísticas guardadas.',
+        [
+          { text: 'Cancelar', cls: 'btn-outline', action: closeModal },
+          {
+            text: 'Sí, reiniciar',
+            cls: 'btn-brown',
+            action: () => {
+              localStorage.removeItem(STORAGE_KEY);
+              gameState = { ...defaultState };
+              saveState();
+              renderCollectionGrid();
+              renderProgressPanel();
+              closeModal();
+              showToast('🔄', 'Progreso reiniciado correctamente.');
+            }
+          }
+        ]
+      );
+    }
+
+    function updateAllUI() {
+      document.getElementById('hudCoins').textContent = gameState.coins;
+      document.getElementById('hudXP').textContent = gameState.xp;
+      document.getElementById('hudMedals').textContent = `${gameState.unlockedRewards.length}/${REWARDS_CATALOG.length}`;
+      document.getElementById('homeCollectionCount').textContent = gameState.unlockedRewards.length;
+      document.getElementById('freeExploreToggle').checked = gameState.freeExplore;
+
+      // Progreso en tarjetas del mapa
+      const z1Pct = gameState.zone1Completed ? 100 : Math.min(80, gameState.zone1Interactions * 20);
+      const z2Pct = Math.min(100, Math.round((gameState.zone2Streak / 5) * 100));
+      const z3Pct = Math.min(100, Math.round((gameState.zone3Solved / 6) * 100));
+
+      document.getElementById('zone1Bar').style.width = `${z1Pct}%`;
+      document.getElementById('zone2Bar').style.width = `${z2Pct}%`;
+      document.getElementById('zone3Bar').style.width = `${z3Pct}%`;
+
+      // Estado de bloqueo/desbloqueo de zonas 2 y 3
+      const z2Open = isZoneUnlocked(2);
+      const z3Open = isZoneUnlocked(3);
+
+      const card2 = document.getElementById('zoneCard2');
+      const btn2 = document.getElementById('btnZone2');
+      card2.className = `zone-card ${z2Open ? 'unlocked' : 'locked'}`;
+      btn2.textContent = z2Open ? 'Entrar al Bosque' : '🔒 Completa Zona 1';
+
+      const card3 = document.getElementById('zoneCard3');
+      const btn3 = document.getElementById('btnZone3');
+      card3.className = `zone-card ${z3Open ? 'unlocked' : 'locked'}`;
+      btn3.textContent = z3Open ? 'Subir la Montaña' : '🔒 Completa Zona 2';
+
+      // Indicador ascenso montaña
+      const climbDone = Math.min(6, gameState.zone3Solved);
+      document.getElementById('mountainAltitudeText').textContent = `${climbDone} / 6 tramos escalados`;
+      document.getElementById('mountainClimbBar').style.width = `${Math.round((climbDone / 6) * 100)}%`;
+      document.getElementById('forestStreak').textContent = Math.min(5, gameState.zone2Streak);
+    }
+
+    /* =========================================================================
+       10. INICIALIZACIÓN AL CARGAR LA PÁGINA
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Inyectar ilustraciones SVG de los capibaras
+      document.getElementById('hudCapiIcon').innerHTML = getCapiSVG('default');
+      document.getElementById('heroCapiContainer').innerHTML = getCapiSVG('default');
+      document.getElementById('builderCapiAvatar').innerHTML = getCapiSVG('builder');
+      document.getElementById('explorerCapiAvatar').innerHTML = getCapiSVG('explorer');
+      document.getElementById('adventurerCapiAvatar').innerHTML = getCapiSVG('adventurer');
+
+      // Inicializar eventos Pointer en SVG interactivos
+      setupLagoonPointerEvents();
+      setupForestPointerEvents();
+
+      // Renderizar estado inicial de cada zona
+      renderLagoonSVG();
+      nextForestChallenge();
+      generateMountainExercise();
+      updateAllUI();
+    });
+  </script>
+</body>
+</html>
